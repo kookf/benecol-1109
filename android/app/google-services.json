@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "629387417100",
+    "project_id": "benecol-7961a",
+    "storage_bucket": "benecol-7961a.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:629387417100:android:6319788899f196babec029",
+        "android_client_info": {
+          "package_name": "app.benecol.benecolapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDJI7sReat2cvVHh1SvioTixhrlXp0XDeU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

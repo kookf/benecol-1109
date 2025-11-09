@@ -1,0 +1,47 @@
+buildscript {
+    ext.kotlin_version = '1.9.23'
+    repositories {
+        google()
+        mavenCentral()
+        // hms， 若不集成华为厂商通道，可直接跳过
+        maven { url 'https://developer.huawei.com/repo/' }
+        // fcm， 若不集成 FCM 通道，可直接跳过
+        maven { url "https://maven.google.com" }
+    }
+
+    dependencies {
+//        classpath 'com.android.tools.build:gradle:4.2.2'
+        // fcm，若不集成 FCM 通道，可直接跳过
+        classpath 'com.google.gms:google-services:4.3.8'
+        // hms，若不集成华为厂商通道，可直接跳过
+        classpath 'com.huawei.agconnect:agcp:1.6.0.300'
+
+        classpath 'com.android.tools.build:gradle:7.2.2'
+
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
+    }
+}
+
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+        maven {
+            url 'https://dl.google.com/dl/android/maven2'
+        }
+        //hms，若不集成华为厂商通道，可直接跳过
+        maven { url 'https://developer.huawei.com/repo/' }
+        //fcm，若不集成 FCM 通道，可直接跳过
+        maven { url "https://maven.google.com" }
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}
